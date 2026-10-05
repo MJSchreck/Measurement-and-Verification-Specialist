@@ -241,3 +241,5 @@ The entry above called the McKinstry HSPD-12 package "19 days unanswered since 8
 
 - **9/30 7:53 AM PT** — Matt to Ingersoll (`1a0f2c62850b9fb0`): "PY12 M&V is held up by missing SkySpark trend data; re-engaged GSA support on 9/21. **The PY13 mod is needed by 12/1/2026 for the $789,142.93 payment due 1/2/2027.**" No McKinstry reply on the 9/21 SkySpark/Niagara ask (10 days).
 - Separately, EASi PR **EQ8PCS-24-0016-M0002 "IRA Building 25 & Skaggs DESIGN De-Commit" ($950,666.62)** was re-assigned from Ingersoll to Matt as requestor (proxy Angela Long) 9/30 7:52 AM, routed to Matt for approval 7:56, approved 9:00 AM (`1a0f2d0c783568fe`, `1a0f30c088040a01`); Matt forwarded it to Ingersoll and Long "for situational awareness." This is the DFC IRA design de-commit, an NDER6/R8 program action, not a 47PJ0024F0020 item; logged here for the DFC campus record.
+
+## Delta update — 2026-10-05 sweep: PY11 scorecard row re-entered 10/1 to fix an entry error (`1a0f8402da026ba8`, 1:52 PM); no McKinstry reply on the 9/21 SkySpark ask (14 days).

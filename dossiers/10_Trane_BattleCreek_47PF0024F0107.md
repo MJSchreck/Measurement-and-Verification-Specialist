@@ -498,3 +498,9 @@ The buyout thread (`19fc95074a3c4764`, 40 messages) was re-pulled in full. The 8
 ## Delta update — 2026-10-01 sweep: settlement payment date and FY27 funding-line recommendation on the record
 
 - **9/30 7:53 AM PT** — Matt's FY26 close memo to Ingersoll (`1a0f2c62850b9fb0`): "PS0006 executed with settlement paying 11/1/2026. Closeout to follow." FY27 Annual Funding Requests tab carries **$693,332 for 3/1/2027** — recommended removing that line and all out-year lines with Heidi Johnson, since PS0006 bought out the task order.
+
+## Delta update — 2026-10-05 sweep (covers 10/1–10/5): 🟠 the $4,299,486.37 settlement invoice is in Accounts Payable — receiving report is the COR action
+
+- **10/1 8:17 AM PT** — Conant to Hanna (cc Matt; thread `1a0ceefb8063764c`): "be sure to submit your invoice to the GSA Finance portal as soon as possible to ensure that the payment is processed by November 1st." 8:28 Hanna: "We will."
+- **10/2 4:54 AM PT** — PBS Accounts Payable RPA bot (`1a0fc76df2e25e56`): **Invoice #10012026 from BANK OF NEW YORK MELLON TRUSTEE, $4,299,486.37**, contract DE-AM36-09GO29044, **PDN EP47PF0024F0107**, prompt-payment terms STD, "1 Days Old"; EASi-related RR to be created in EASi; contacts CO Conant, COR Schreck, CS Parker, COS Johnson/Ramthun, CORS Ingersoll/Ramthun; attachments: invoice detail and search screenshots, vendor invoice image, external-agency COR invoice instructions. **The invoice is now 4 days old.**
+- **Status:** PS0006 says payment is due on execution; the COR's receiving report against CLIN 0017 ($4,299,486.37) is the gating step for the 11/1 target. Check the invoice amount and payee (trustee, not Trane) against the executed mod before certifying; file the invoice and RR to the COR file per the ECF tab map.

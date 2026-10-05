@@ -428,3 +428,9 @@ A separate live pass on **9/1 afternoon** read the 8/31 "NDER7 Midwest – 536 C
 - **10/1 2:26 AM PT** — EASi task to Matt: **"Route Recommitment PR (EQ5P2SS2P1-23-0002-M0007)"** (`1a0f6c9bd409f586`) — the FY-transition automation (EASi outage from midnight PT 10/1 for end-of-year processing, `1a0f2ce64598988c`) has generated the FY27 recommitment on the NORESCO base PR; it needs the COR's routing.
 - **FY26 close memo** (`1a0f2c62850b9fb0`): "PY10 sent to PMO intake on 9/22. Contractor PIV deadline letter goes out this week; CPARS due by 10/28."
 - **Status:** confirm in EASi that M0004 was withdrawn 9/30 and route M0007; Gomez closes next week per the helpdesk; Finder still unaccounted for; 536 S. Clark concurrence to Ingersoll still unsent.
+
+## Delta update — 2026-10-05 sweep (covers 10/1–10/5): 536 S. Clark game-plan meeting set for Tue 10/6 12:30 PT with Ingersoll and Parker; September WO report in
+
+- **10/1 11:04 AM PT** — Ingersoll on the Wolff deliverable thread (`1a0912772c933405`): "Let's schedule a meeting with Jerrud to game plan this." **11:38 AM Matt: invite out for Tue 10/6, 2:30 PM CT (12:30 PT), "536 S Clark: NORESCO / NDER7 ECM Overlap Game Plan (47PF0023F0723)"**, agenda built from Wolff's 9/25 review of ECMs 1 and 9. Parker accepted 11:52 AM (`1a0f8cfca226dd9f`).
+- **10/2 8:47 AM PT** — Ryan: September 2026 work-order report and updated PM calendar (`1a0fd4ce03ff8141`, to Rudder, Parker, Blue, Matt).
+- **Still open:** EASi M0004 withdrawal / M0007 recommitment routing (no notice either way since the 10/1 task); PIV deadline letter (Finder); CPARS by 10/28. The COR's written concurrence on the Wolff deliverable is now effectively the 10/6 meeting.
