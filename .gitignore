@@ -1,0 +1,8 @@
+# Zone 7 contract data and generated outputs are sensitive: they live in Google Drive, never in git.
+Zone7/data/*
+!Zone7/data/README.md
+Zone7/outputs/*
+!Zone7/outputs/README.md
+Zone7/inbox/*
+!Zone7/inbox/README.md
+__pycache__/
