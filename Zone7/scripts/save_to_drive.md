@@ -1,15 +1,19 @@
 # Saving to and restoring from Google Drive
 
-The Drive folder "Zone7 COR Knowledge Base" (its id is in `data/README.md`) is the durable copy of `data/` and `outputs/`. The container's disk is not durable.
+The Drive folder "Zone7 COR Knowledge Base" (id in `data/README.md`) holds the durable copy. The container's disk is not durable.
+The Drive connector can create files but cannot overwrite them, so every save is a new dated snapshot subfolder.
 
 ## Save (after every merge or rebuild)
 1. Load the google-workspace skill before the first Drive write.
-2. In the Drive folder, keep the subfolders `data/contracts`, `data/log`, `data/schedules`, `data/planning` and `outputs`, mirroring this layout.
-3. For each local file, update the Drive file with the same name if it exists; otherwise create it. Upload JSON, JSONL and CSV as plain files, not converted to Google formats. Upload the xlsx and html as-is.
-4. Write `manifest.json` at the folder root: build date, `as_of`, and each file's name, size and line count.
-5. List the folder afterwards and check every file is present with a non-zero size.
+2. Run `python3 -I scripts/package_snapshot.py`. It writes `outputs/_snapshot/`: a zip of all of `data/`, `manifest.json`, and copies of the output files' names with sha256 file references.
+3. In the knowledge-base folder, create a subfolder named `snapshot <stamp>` (create_file, folder mime type).
+4. Upload each printed file into that subfolder with create_file:
+   - set `base64Content` to the printed `sha256:...` reference;
+   - set `contentMimeType` to the printed mime;
+   - set `disableConversionToGoogleType: true`.
+5. List the subfolder and check every file is present with the right size.
 
 ## Restore (start of a new session, when data/ is empty)
-1. List the Drive folder and download every file under `data/` back to the same local path.
-2. Check the counts against `manifest.json`.
-3. Run `python3 -I scripts/build_all.py`.
+1. List the knowledge-base folder and pick the newest `snapshot ...` subfolder.
+2. Download its `zone7_data_*.zip` (download_file_content) and unzip it at the Zone7 root, which recreates `data/`.
+3. Compare the file list against `manifest.json`, then run `python3 -I scripts/build_all.py`.
