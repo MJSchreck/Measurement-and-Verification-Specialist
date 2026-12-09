@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zone 7 COR Command Board</title>
+<style>
+:root{--bg:#0b1220;--panel:#121b2e;--panel2:#18243b;--line:#243252;--text:#e6ecf8;--mute:#8fa0c0;--acc:#4cc9f0;--ok:#3ddc97;--warn:#ffb84d;--bad:#ff5d73;--mine:#a78bfa}
+:root[data-theme="light"]{--bg:#f3f6fc;--panel:#fff;--panel2:#eef2fa;--line:#d5deef;--text:#16213a;--mute:#5b6b8c;--acc:#0a7bbf;--ok:#12a36a;--warn:#c47a00;--bad:#d1334a;--mine:#6d4bd6}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#16264a55,transparent),var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{margin:0;font-size:22px;letter-spacing:.3px}h1 small{display:block;color:var(--mute);font-weight:400;font-size:12px;margin-top:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input[type=search]{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font:inherit}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;overflow:hidden}
+.kpi b{font-size:30px;display:block;line-height:1.1}.kpi span{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--acc))}
+.bar{height:10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--ok));width:0;transition:width .4s}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.tools input[type=search]{flex:1;min-width:200px}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:5px 12px;cursor:pointer;color:var(--mute);user-select:none}
+.chip.on{background:var(--acc);color:#04121f;border-color:var(--acc);font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+main,aside{min-width:0}
+.tier{margin-bottom:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tier>h2{gap:8px;margin:0;padding:11px 14px;font-size:13px;letter-spacing:1px;text-transform:uppercase;display:flex;justify-content:space-between;cursor:pointer;background:var(--panel2);border-bottom:1px solid var(--line)}
+.tier>h2 em{font-style:normal;color:var(--mute);font-weight:400;letter-spacing:0;white-space:nowrap}
+.tier.collapsed .rows{display:none}
+.row{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.done .txt{text-decoration:line-through;opacity:.5}
+.row input[type=checkbox]{width:19px;height:19px;accent-color:var(--ok);margin-top:2px;cursor:pointer}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center;font-size:12px;color:var(--mute)}
+.tag{padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tag.c{color:#04121f;border:0;font-weight:600}
+.tag.mine{color:var(--mine);border-color:var(--mine)}
+.tag.late{color:var(--bad);border-color:var(--bad)}.tag.soon{color:var(--warn);border-color:var(--warn)}
+.lnk{color:var(--acc);cursor:pointer;text-decoration:underline dotted}
+.detail{display:none;margin-top:8px;padding:9px 10px;background:var(--panel2);border-radius:8px;font-size:12px;color:var(--mute);word-break:break-word}
+.detail textarea{width:100%;min-height:54px;margin-top:6px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit}
+.row.open .detail{display:block}
+aside .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+aside h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--mute)}
+.ct{display:block;width:100%;text-align:left;margin-bottom:6px;padding:7px 9px;cursor:pointer}
+.ct .n{display:flex;justify-content:space-between;font-size:12px}
+.ct .pb{height:5px;background:var(--bg);border-radius:9px;margin-top:5px;overflow:hidden}.ct .pb i{display:block;height:100%;background:var(--ok)}
+.ct.on{border-color:var(--acc)}
+.p0{font-size:12px;padding:8px 0;border-bottom:1px solid var(--line)}.p0:last-child{border:0}.p0 b{color:var(--bad)}
+.empty{padding:26px;text-align:center;color:var(--mute)}
+footer{margin-top:24px;color:var(--mute);font-size:12px}
+</style></head>
+<body><div class="wrap">
+<header><h1>Zone 7 COR Command Board<small id="sub"></small></h1>
+<div class="btns"><button id="theme">Light / Dark</button><button id="exp">Export progress</button><button id="imp">Import</button><button id="rst">Reset</button><input type="file" id="file" accept=".json" hidden></div></header>
+<section class="kpis" id="kpis"></section>
+<div class="bar"><i id="pbar"></i></div>
+<div class="tools"><input type="search" id="q" placeholder="Search items, owners, contracts...">
+<select id="own"><option value="">All owners</option><option value="m">Likely mine</option><option value="o">Waiting on others</option></select>
+<label class="chip" id="hd">Hide done</label></div>
+<div class="grid"><main id="main"></main>
+<aside><div class="card"><h3>Contracts (click to filter)</h3><div id="cts"></div></div>
+<div class="card"><h3>P0 watch list</h3><div id="p0"></div></div></aside></div>
+<footer>Progress and notes are saved in this browser only. Use Export to back up or move to another machine; checkmarks follow an item's exact wording, so a rebuilt item with new wording starts unchecked. Due dates come from document and email research; confirm before acting. Owner tags are a text match on the first-named owner. Contains sensitive contract information: do not share or commit.</footer>
+</div>
+<script>
+const D=/*__DATA__*/null;
+const KEY='z7cor_board_v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function h(s){let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return 'i'+(x>>>0).toString(36)}
+D.items.forEach(i=>i.id=h(i.c+'|'+i.t));
+const palette=['#4cc9f0','#a78bfa','#3ddc97','#ffb84d','#f472b6','#60a5fa','#facc15','#34d399','#fb923c','#c084fc','#22d3ee','#f87171','#a3e635','#e879f9'];
+const names=[...new Set(D.items.map(i=>i.c))].sort();
+const col=n=>palette[names.indexOf(n)%palette.length];
+const today=new Date();today.setHours(0,0,0,0);
+const day=864e5;
+function tier(i){if(!i.d)return 5;const t=new Date(i.d+'T00:00:00');const n=Math.round((t-today)/day);
+ if(n<0)return 0;if(n<=1)return 1;if(n<=7)return 2;if(n<=21)return 3;return 4}
+const TN=['Past target date: confirm still open','Now (today / tomorrow)','This week','Next 3 weeks','Later','No date assigned'];
+const TC=['var(--bad)','var(--warn)','var(--acc)','var(--acc)','var(--mute)','var(--mute)'];
+const F={c:'',q:'',own:'',hide:false};
+function vis(i){if(F.c&&i.c!==F.c)return false;if(F.own==='m'&&!i.m)return false;if(F.own==='o'&&i.m)return false;
+ if(F.hide&&S[i.id]&&S[i.id].d)return false;
+ if(F.q&&!(i.c+' '+i.t+' '+i.o+' '+i.s).toLowerCase().includes(F.q))return false;return true}
+function fmtd(i){if(!i.d)return i.dt?i.dt.slice(0,34):'';const t=new Date(i.d+'T00:00:00');const n=Math.round((t-today)/day);
+ const s=t.toLocaleDateString(undefined,{month:'short',day:'numeric'});return n<0?s+' ('+(-n)+'d past)':n===0?s+' (today)':s+' (in '+n+'d)'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function row(i){const st=S[i.id]||{};const t=tier(i);
+ return `<div class="row${st.d?' done':''}${st.o?' open':''}" data-id="${i.id}"><input type="checkbox" ${st.d?'checked':''}>
+ <div><div class="txt">${esc(i.t)}</div><div class="meta"><span class="tag c" style="background:${col(i.c)}">${esc(i.c)}</span>
+ ${i.d||i.dt?`<span class="tag ${t===0?'late':t<=2?'soon':''}">${esc(fmtd(i))}</span>`:''}
+ ${i.o?`<span class="tag ${i.m?'mine':''}">${i.m?'Likely mine · ':''}${esc(i.o.slice(0,44))}</span>`:''}
+ <span class="lnk" data-tg="1">${st.n?'Note ✎':'Source / note'}</span></div>
+ <div class="detail"><b>Source:</b> ${esc(i.s||'none recorded')}${i.dt&&!i.d?'<br><b>Due text:</b> '+esc(i.dt):''}<br><textarea placeholder="Notes (saved in this browser)">${esc(st.n||'')}</textarea></div></div></div>`}
+function render(){
+ const all=D.items,done=all.filter(i=>S[i.id]&&S[i.id].d).length;
+ const openItems=all.filter(i=>!(S[i.id]&&S[i.id].d));
+ const wk=openItems.filter(i=>{const t=tier(i);return t===1||t===2}).length;
+ const late=openItems.filter(i=>tier(i)===0).length;
+ const mineOpen=openItems.filter(i=>i.m).length;
+ document.getElementById('sub').textContent='Built '+D.built+' from data as of '+D.asof+' · today is '+today.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ document.getElementById('kpis').innerHTML=[['Open items',openItems.length,'var(--acc)'],['Done',done,'var(--ok)'],['Due in 7 days',wk,'var(--warn)'],['Past target date',late,'var(--bad)'],['Likely mine (open)',mineOpen,'var(--mine)']].map(k=>`<div class="kpi" style="--c:${k[2]}"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+ document.getElementById('pbar').style.width=(all.length?done/all.length*100:0)+'%';
+ let out='';
+ for(let t=0;t<6;t++){
+  const dir=t===0?-1:1;
+  const L=all.filter(i=>tier(i)===t&&vis(i)).sort((a,b)=>{const x=a.d||'9',y=b.d||'9';return x<y?-dir:x>y?dir:(b.m-a.m)});
+  if(!L.length)continue;
+  const dn=L.filter(i=>S[i.id]&&S[i.id].d).length;
+  out+=`<section class="tier${t>=4?' collapsed':''}"><h2 style="color:${TC[t]}"><span>${TN[t]}</span><em>${dn}/${L.length} done</em></h2><div class="rows">`+L.map(row).join('')+`</div></section>`}
+ document.getElementById('main').innerHTML=out||'<div class="empty">Nothing matches these filters.</div>';
+ document.getElementById('cts').innerHTML=names.map(n=>{const L=all.filter(i=>i.c===n),d=L.filter(i=>S[i.id]&&S[i.id].d).length;
+  return `<button class="ct${F.c===n?' on':''}" data-c="${esc(n)}"><div class="n"><span><i style="display:inline-block;width:9px;height:9px;border-radius:9px;background:${col(n)};margin-right:6px"></i>${esc(n)}</span><span>${d}/${L.length}</span></div><div class="pb"><i style="width:${L.length?d/L.length*100:0}%"></i></div></button>`}).join('');
+ const p=D.p0.filter(x=>!F.c||x.c===F.c);
+ document.getElementById('p0').innerHTML=p.map(x=>`<div class="p0"><b>${esc(x.c)}</b><br>${esc(x.f.slice(0,150))}${x.f.length>150?'…':''}</div>`).join('')||'<div class="empty">No P0 for this filter</div>';
+}
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.row');
+ if(e.target.matches('.row input[type=checkbox]')){const id=r.dataset.id;S[id]=S[id]||{};S[id].d=e.target.checked;save();render();return}
+ if(e.target.dataset.tg&&r){const id=r.dataset.id;S[id]=S[id]||{};S[id].o=!S[id].o;save();r.classList.toggle('open');return}
+ const th=e.target.closest('.tier>h2');if(th){th.parentElement.classList.toggle('collapsed');return}
+ const ct=e.target.closest('.ct');if(ct){F.c=F.c===ct.dataset.c?'':ct.dataset.c;render();return}
+});
+document.addEventListener('input',e=>{if(e.target.matches('.detail textarea')){const id=e.target.closest('.row').dataset.id;S[id]=S[id]||{};S[id].n=e.target.value;save()}});
+document.getElementById('q').addEventListener('input',e=>{F.q=e.target.value.toLowerCase();render()});
+document.getElementById('own').addEventListener('change',e=>{F.own=e.target.value;render()});
+document.getElementById('hd').addEventListener('click',e=>{F.hide=!F.hide;e.target.classList.toggle('on',F.hide);render()});
+document.getElementById('theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light';try{localStorage.setItem(KEY+'_t',r.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem(KEY+'_t');if(t)document.documentElement.dataset.theme=t}catch(e){}
+document.getElementById('exp').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='z7cor_progress_'+new Date().toISOString().slice(0,10)+'.json';a.click()};
+document.getElementById('imp').onclick=()=>document.getElementById('file').click();
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=JSON.parse(t);save();render()}catch(x){alert('Not a valid progress file')}})};
+document.getElementById('rst').onclick=()=>{if(confirm('Clear all checkmarks and notes?')){S={};save();render()}};
+render();
+</script></body></html>
